@@ -9,6 +9,9 @@ questions by calling tools through an MCP server, always with the signed-in user
 [![VendorIQ demo](docs/demo.gif)](https://stvendoriqjr3311.z9.web.core.windows.net)
 
 [![CI/CD](https://github.com/jamierowe15/vendoriq/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/jamierowe15/vendoriq/actions/workflows/ci-cd.yml)
+![Tests](https://img.shields.io/badge/tests-26%20passing-brightgreen)
+![Node.js](https://img.shields.io/badge/node-22-339933?logo=nodedotjs&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ## Architecture
 
@@ -73,6 +76,13 @@ Requirements: Node.js 22, SQL Server Express, SSMS.
 3. `cd client && cp .env.example .env.local` and fill in the values, then `npm install && npm run dev`.
 4. Open http://localhost:5173.
 
+## Deploy to Azure
+
+The full build, from an empty Azure subscription to the live site (Entra ID app registrations,
+Azure SQL, App Service, Key Vault, Storage static website and the GitHub OIDC connection), is in
+[docs/COMMANDS.md](docs/COMMANDS.md). After setup, every push to `main` that passes the tests
+deploys automatically.
+
 ## Project structure
 
 ```
@@ -92,3 +102,7 @@ client/src/      React (Vite) app with MSAL sign-in
 React, Vite, Node.js, Express, SQL Server / Azure SQL, Microsoft Entra ID (MSAL), Azure App Service,
 Azure Storage static website, Key Vault, Application Insights, Model Context Protocol, OpenAI / Azure OpenAI,
 Jest, Supertest, GitHub Actions.
+
+## License
+
+[MIT](LICENSE) © 2026 Jamie Rowe

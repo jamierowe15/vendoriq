@@ -6,3 +6,7 @@ dist/
 coverage/
 *.log
 .DS_Store
+
+# Environment files with real values (keep only the examples in git)
+.env.*
+!.env.example
