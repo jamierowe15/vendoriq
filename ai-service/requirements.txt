@@ -2,5 +2,5 @@ fastapi>=0.115
 uvicorn>=0.55.0
 pydantic>=2.7
 httpx>=0.29.0
-pytest>=8.2
+pytest>=9.2.0
 bandit>=1.9.4
