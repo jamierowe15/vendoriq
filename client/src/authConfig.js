@@ -28,5 +28,7 @@ msalInstance.addEventCallback(event => {
 export const ROLES = {
   ADMIN: 'Procurement.Admin',
   ANALYST: 'Procurement.Analyst',
-  VIEWER: 'Procurement.Viewer'
+  VIEWER: 'Procurement.Viewer',
+  LEGAL: 'Legal.Reviewer',
+  HR: 'HR.Coordinator'
 };

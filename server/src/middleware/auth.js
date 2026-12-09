@@ -5,7 +5,9 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 export const ROLES = {
   ADMIN: 'Procurement.Admin',     // everything, including offboarding vendors and awarding RFx
   ANALYST: 'Procurement.Analyst', // create, edit and flag vendors
-  VIEWER: 'Procurement.Viewer'    // read-only
+  VIEWER: 'Procurement.Viewer',   // read-only
+  LEGAL: 'Legal.Reviewer',        // AI Suite: contract clause review + Legal onboarding steps
+  HR: 'HR.Coordinator'            // AI Suite: contingent-worker onboarding steps
 };
 
 let JWKS;
@@ -63,6 +65,8 @@ export const requireRole = (...allowed) => (req, res, next) =>
 export const canRead = requireRole(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER);
 export const canEdit = requireRole(ROLES.ADMIN, ROLES.ANALYST);
 export const canAdmin = requireRole(ROLES.ADMIN);
+// AI Suite: Legal and HR staff use the AI tools and the onboarding workflow, but not vendor data.
+export const canUseAi = requireRole(ROLES.ADMIN, ROLES.ANALYST, ROLES.VIEWER, ROLES.LEGAL, ROLES.HR);
 
 export const userCanEdit = user => user.roles.some(r => r === ROLES.ADMIN || r === ROLES.ANALYST);
 export const userIsAdmin = user => user.roles.includes(ROLES.ADMIN);

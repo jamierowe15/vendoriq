@@ -8,6 +8,8 @@ import vendorsRouter from './routes/vendors.js';
 import contractsRouter from './routes/contracts.js';
 import rfxRouter from './routes/rfx.js';
 import agentRouter from './routes/agent.js';
+import aiRouter from './routes/ai.js';
+import onboardingRouter from './routes/onboarding.js';
 
 const app = express();
 app.set('trust proxy', 1); // Azure App Service sits behind a proxy; keeps rate limiting per real client
@@ -25,12 +27,16 @@ app.get('/api/me', (req, res) => res.json(req.user));
 app.use('/api/vendors', vendorsRouter);
 app.use('/api/contracts', contractsRouter);
 app.use('/api/rfx', rfxRouter);
+app.use('/api/onboarding', onboardingRouter);
 
 // LLM calls cost money: stricter limits, and a very strict one for demo visitors
 app.use('/api/agent', rateLimit({
   windowMs: 60 * 60_000, max: 5, skip: req => !req.user?.demo, standardHeaders: 'draft-7', legacyHeaders: false
 }));
 app.use('/api/agent', rateLimit({ windowMs: 60_000, max: 10, standardHeaders: 'draft-7', legacyHeaders: false }), agentRouter);
+
+// AI Suite (Python AI service behind this API): same cost controls as the agent
+app.use('/api/ai', rateLimit({ windowMs: 60_000, max: 20, standardHeaders: 'draft-7', legacyHeaders: false }), aiRouter);
 
 // Unknown API path
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));

@@ -33,11 +33,50 @@ jobs:
           npm ci
           npm run build
 
+  ai-service:
+    name: AI service (pytest, Bandit, evals, incident drill)
+    runs-on: ubuntu-latest
+    env:
+      AI_PROVIDER: mock
+    defaults:
+      run:
+        working-directory: ai-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Unit and API tests
+        run: python -m pytest
+      - name: Security scan
+        run: bandit -r app -ll
+      - name: Prompt evals (90% gate)
+        run: python evals/run_evals.py
+      - name: Incident drill (model outage)
+        run: python scripts/incident_drill.py
+
+  legal-portal:
+    name: Angular Legal portal (tests, audit, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: legal-portal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --audit-level=high --omit=dev
+      - run: npm run build
+
   # The deploy jobs only run once Azure is set up and the repository variable
   # DEPLOY_ENABLED is true.
   deploy-api:
     name: Deploy API to App Service
-    needs: test
+    needs: [test, ai-service, legal-portal]
     if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -54,7 +93,7 @@ jobs:
 
   deploy-web:
     name: Deploy website to Azure Storage
-    needs: test
+    needs: [test, ai-service, legal-portal]
     if: github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
@@ -72,6 +111,18 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Build Legal portal with production settings
+        working-directory: legal-portal
+        env:
+          TENANT_ID: ${{ vars.VITE_TENANT_ID }}
+          SPA_CLIENT_ID: ${{ vars.VITE_SPA_CLIENT_ID }}
+          API_CLIENT_ID: ${{ vars.VITE_API_CLIENT_ID }}
+          API_URL: ${{ vars.VITE_API_URL }}
+        run: |
+          npm ci
+          printf '{"tenantId":"%s","spaClientId":"%s","apiClientId":"%s","apiUrl":"%s"}' \
+            "$TENANT_ID" "$SPA_CLIENT_ID" "$API_CLIENT_ID" "$API_URL" > public/config.json
+          npm run build
       - uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
@@ -82,3 +133,25 @@ jobs:
           az storage blob upload-batch --auth-mode login
           --account-name ${{ vars.AZURE_STORAGE_ACCOUNT }}
           --destination '$web' --source client/dist --overwrite
+      - name: Upload the Legal portal to /legal/
+        run: >
+          az storage blob upload-batch --auth-mode login
+          --account-name ${{ vars.AZURE_STORAGE_ACCOUNT }}
+          --destination '$web' --destination-path legal --source legal-portal/dist/browser --overwrite
+
+  deploy-ai:
+    name: Deploy AI service to App Service
+    needs: [test, ai-service]
+    if: github.event_name == 'push' && vars.AI_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_AI_WEBAPP_NAME }}
+          package: ai-service

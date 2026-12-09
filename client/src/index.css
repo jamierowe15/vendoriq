@@ -64,3 +64,11 @@ button.link { background: none; color: var(--navy); padding: 0; text-decoration:
 .answer { white-space: pre-wrap; }
 .ask { display: flex; gap: 8px; margin-top: 16px; }
 .ask input { flex: 1; }
+
+/* AI Suite */
+.panel { border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 16px 0; background: #fbfcfe; }
+.steps { padding-left: 20px; }
+.step { margin: 4px 0; }
+.step-done { color: var(--green); }
+.step-rejected { color: var(--red); }
+.form .check { display: flex; align-items: center; gap: 8px; color: var(--ink); }
