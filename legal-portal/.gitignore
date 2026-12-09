@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.angular/
+# real IDs are written here by the setup script / CI; keep only the example in git
+public/config.json

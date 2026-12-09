@@ -15,6 +15,17 @@ updates:
     groups:
       client-deps:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /legal-portal
+    schedule:
+      interval: monthly
+    groups:
+      portal-deps:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /ai-service
+    schedule:
+      interval: monthly
   - package-ecosystem: github-actions
     directory: /
     schedule:

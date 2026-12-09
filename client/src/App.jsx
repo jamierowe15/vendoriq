@@ -8,6 +8,10 @@ import VendorDetail from './pages/VendorDetail.jsx';
 import VendorForm from './pages/VendorForm.jsx';
 import Rfx from './pages/Rfx.jsx';
 import Assistant from './pages/Assistant.jsx';
+import Onboarding from './pages/Onboarding.jsx';
+import PolicyCopilot from './pages/PolicyCopilot.jsx';
+
+const LEGAL_PORTAL = import.meta.env.VITE_LEGAL_PORTAL_URL || '/legal/';
 
 export default function App() {
   const { instance, accounts } = useMsal();
@@ -26,6 +30,8 @@ export default function App() {
   const canEdit = roles.includes(ROLES.ADMIN) || roles.includes(ROLES.ANALYST);
   const isAdmin = roles.includes(ROLES.ADMIN);
   const perms = { canEdit, isAdmin };
+  // Legal and HR staff use the AI Suite only; vendor data stays with Procurement roles.
+  const procurementUser = !me || roles.some(r => r.startsWith('Procurement.'));
 
   if (!signedIn) {
     return (
@@ -53,19 +59,24 @@ export default function App() {
       <header>
         <h1>VendorIQ</h1>
         <nav>
-          <NavLink to="/" end>Vendors</NavLink>
-          <NavLink to="/rfx">RFx</NavLink>
-          <NavLink to="/assistant">Assistant</NavLink>
+          {procurementUser && <NavLink to="/" end>Vendors</NavLink>}
+          {procurementUser && <NavLink to="/rfx">RFx</NavLink>}
+          {procurementUser && <NavLink to="/assistant">Assistant</NavLink>}
+          <NavLink to={procurementUser ? '/onboarding' : '/'} end>Onboarding</NavLink>
+          <NavLink to="/copilot">Policy copilot</NavLink>
+          <a href={LEGAL_PORTAL}>Legal review</a>
           {canEdit && <NavLink to="/vendors/new">Add vendor</NavLink>}
         </nav>
         <div className="user">
-          {me ? <>{me.name} <span className="role">{roles.map(r => r.replace('Procurement.', '')).join(', ') || 'no role'}</span></> : meError ? <span className="error">{meError}</span> : '…'}
+          {me ? <>{me.name} <span className="role">{roles.map(r => r.replace('Procurement.', '').replace('.Reviewer', '').replace('.Coordinator', ' Coordinator')).join(', ') || 'no role'}</span></> : meError ? <span className="error">{meError}</span> : '…'}
           {!demo && <button className="secondary" onClick={() => instance.logoutRedirect()}>Sign out</button>}
         </div>
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<VendorList />} />
+          <Route path="/" element={procurementUser ? <VendorList /> : <Onboarding roles={roles} canEdit={canEdit} />} />
+          <Route path="/onboarding" element={<Onboarding roles={roles} canEdit={canEdit} />} />
+          <Route path="/copilot" element={<PolicyCopilot />} />
           <Route path="/vendors/:id" element={<VendorDetail perms={perms} />} />
           {canEdit && <Route path="/vendors/new" element={<VendorForm />} />}
           {canEdit && <Route path="/vendors/:id/edit" element={<VendorForm />} />}

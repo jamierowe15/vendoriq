@@ -10,3 +10,12 @@ coverage/
 # Environment files with real values (keep only the examples in git)
 .env.*
 !.env.example
+
+# AI Suite
+.venv/
+__pycache__/
+.pytest_cache/
+.angular/
+reports/
+ai-service/reports/
+legal-portal/public/config.json

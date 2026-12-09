@@ -73,6 +73,14 @@ server.registerTool('compare_bids', {
   catch (e) { return fail(e); }
 });
 
+server.registerTool('list_onboarding_cases', {
+  description: 'List vendor onboarding cases with risk tier, status and the team whose sign-off is pending (Procurement, Risk, Legal, HR or Approver).',
+  inputSchema: {}
+}, async () => {
+  try { return ok(await call('/api/onboarding')); }
+  catch (e) { return fail(e); }
+});
+
 server.registerTool('award_rfx', {
   description: 'ADMIN ONLY. Award an RFx to a vendor that bid on it. Changes data. Only use when the user explicitly asks to award.',
   inputSchema: { rfxId: z.number().int().positive(), vendorId: z.number().int().positive() }
