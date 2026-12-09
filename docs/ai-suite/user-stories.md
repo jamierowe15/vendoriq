@@ -16,5 +16,7 @@ evals at or above 90%; docs and as-built updated; demoed to the product owner.
 | AI-08 | As HR, I want to complete contingent-worker setup steps. | `HR.Coordinator` can complete the HR step only. | 2 | Done |
 | AI-09 | As a support engineer, I want to see AI provider, prompt versions, usage and cost. | `GET /api/ai/status` returns all four. | 2 | Done |
 | AI-10 | As the agent user, I want to ask which onboarding cases are waiting on whom. | New MCP tool `list_onboarding_cases`. | 1 | Done |
+| AI-11 | As a recruiter visiting the demo, I want to try the AI features without an account. | With `DEMO_AI=true` and no paid model key, demo visitors can use the copilot and clause review; it switches off automatically when a key is added. | 2 | Done |
 | BF-01 | Break/fix: CI audit fails on a new critical advisory in `cross-spawn` (via the MCP SDK). | `npm audit --omit=dev --audit-level=high` passes; all tests still pass. | 1 | Done |
 | BF-02 | Break/fix: compliant 12-month liability caps flagged as high risk (found by evals). | Caps of 12+ months rated low; test and eval added. | 1 | Done |
+| BF-03 | Break/fix: Legal portal kept showing Approve/Reject after the Legal step was done. | Buttons only show while the next pending step belongs to Legal; unit test added. | 1 | Done |

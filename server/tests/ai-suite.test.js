@@ -112,6 +112,30 @@ describe('AI endpoints: access control', () => {
   });
 });
 
+describe('AI Suite in demo mode', () => {
+  const demo = { 'X-Demo-Mode': '1' };
+  const env = { ...process.env };
+  afterEach(() => { process.env = { ...env }; });
+
+  test('blocked by default', async () => {
+    process.env.DEMO_MODE = 'true';
+    await request(app).post('/api/ai/copilot').set(demo).send({ question: 'sole source rule?' }).expect(403);
+  });
+  test('allowed with DEMO_AI=true while no paid model key is set', async () => {
+    Object.assign(process.env, { DEMO_MODE: 'true', DEMO_AI: 'true' });
+    delete process.env.OPENAI_API_KEY; delete process.env.AZURE_OPENAI_ENDPOINT;
+    await request(app).post('/api/ai/copilot').set(demo).send({ question: 'sole source rule?' }).expect(200);
+  });
+  test('switches itself off as soon as a paid model key exists', async () => {
+    Object.assign(process.env, { DEMO_MODE: 'true', DEMO_AI: 'true', OPENAI_API_KEY: 'sk-test' });
+    await request(app).post('/api/ai/copilot').set(demo).send({ question: 'sole source rule?' }).expect(403);
+  });
+  test('demo visitors still cannot write', async () => {
+    Object.assign(process.env, { DEMO_MODE: 'true', DEMO_AI: 'true' });
+    await request(app).post('/api/onboarding').set(demo).send({ vendorName: 'Demo Co', category: 'Software', annualValueCAD: 1000 }).expect(403);
+  });
+});
+
 describe('onboarding business rules', () => {
   test('risk tier scoring', () => {
     expect(rules.riskTier({ annualValueCAD: 5000 })).toBe('Low');
