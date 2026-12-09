@@ -20,7 +20,25 @@ async function warmUp() {
   throw new Error('The API did not wake up within 5 minutes.');
 }
 
+// The AI service sleeps too: one copilot call wakes it so the recording shows a quick answer.
+async function warmUpAi() {
+  for (let i = 1; i <= 12; i++) {
+    try {
+      const r = await fetch(`${API}/api/ai/copilot`, {
+        method: 'POST',
+        headers: { 'X-Demo-Mode': '1', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: 'How often are high-risk vendors reassessed?' })
+      });
+      if (r.ok) { console.log(`AI service is awake (try ${i})`); return; }
+      console.log(`AI try ${i}: ${r.status}, waiting...`);
+    } catch (e) { console.log(`AI try ${i}: ${e.message}, waiting...`); }
+    await pause(10_000);
+  }
+  console.log('AI service did not answer; recording anyway.');
+}
+
 await warmUp();
+await warmUpAi();
 
 const browser = await chromium.launch();
 const context = await browser.newContext({
@@ -60,9 +78,33 @@ await page.getByRole('link', { name: 'Assistant', exact: true }).click();
 await page.getByRole('heading', { name: /Ask VendorIQ/ }).waitFor();
 await pause(2500);
 
-// 5. Back to the vendor list
-await page.getByRole('link', { name: 'Vendors', exact: true }).click();
-await pause(2000);
+// 5. AI Suite: vendor onboarding workflow with the AI brief and every team's sign-off
+await page.getByRole('link', { name: 'Onboarding', exact: true }).click();
+await page.getByRole('heading', { name: 'Vendor onboarding' }).waitFor();
+await pause(1500);
+await page.getByRole('button', { name: 'Fabrikam Staffing' }).click();
+await page.getByText('AI brief').waitFor();
+await pause(1500);
+await page.mouse.wheel(0, 350);
+await pause(3000);
+
+// 6. Policy copilot: an answer grounded in policy documents, with its source
+await page.getByRole('link', { name: 'Policy copilot', exact: true }).click();
+await page.getByRole('heading', { name: 'Policy copilot' }).waitFor();
+await pause(1200);
+await page.getByRole('button', { name: /background check/ }).click();
+await page.getByText('Sources:').waitFor({ timeout: 120_000 });
+await pause(3500);
+
+// 7. Angular Legal portal: AI contract clause review with risk ratings
+await page.getByRole('link', { name: 'Legal review', exact: true }).click();
+await page.getByRole('button', { name: 'Review contract' }).waitFor();
+await pause(1500);
+await page.getByRole('button', { name: 'Review contract' }).click();
+await page.locator('table').waitFor({ timeout: 120_000 });
+await pause(1000);
+await page.mouse.wheel(0, 300);
+await pause(3500);
 
 await context.close();   // finishes writing the video file
 await browser.close();

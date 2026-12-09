@@ -1,6 +1,6 @@
 # INC-0001 Postmortem: model provider outage (drill)
 
-**Date (UTC):** 2026-12-09 18:32
+**Date (UTC):** 2026-12-09 20:04
 **Severity:** SEV-3
 **Status:** Resolved (drill)
 **Detection:** `GET /v1/metrics` shows `llm.failures` rising; responses carry `"degraded": true`

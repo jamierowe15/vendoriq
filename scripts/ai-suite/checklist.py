@@ -166,7 +166,7 @@ def main() -> int:
     adrs = list((docs / "adr").glob("*.md"))
     ok = all((docs / f).exists() for f in files) and len(adrs) >= 5 and "Definition of Ready" in stories and "BF-01" in stories
     record("C20", "User stories (DoR/DoD, break/fix), ADRs, runbook, risk, estimates, as-built, KT",
-           ok, f"{stories.count('| AI-')} stories + 2 break/fix, {len(adrs)} ADRs, {len(files)} docs")
+           ok, f"{stories.count('| AI-')} stories + {stories.count('| BF-')} break/fix, {len(adrs)} ADRs, {len(files)} docs")
 
     passed = sum(r[2] == "PASS" for r in RESULTS)
     failed = sum(r[2] == "FAIL" for r in RESULTS)

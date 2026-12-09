@@ -11,7 +11,7 @@
 | Config (portal) | `legal-portal/public/config.json` (created by the setup script or CI, never committed) |
 | Ports (local) | API 4000, React 5173, Angular 4200, AI service 8001 |
 | Prompts | `legal.clause_review` 2.1.0, `policy.copilot` 1.2.0, `onboarding.brief` 1.0.0 |
-| Tests | 44 Jest, 13 pytest, 3 Angular, 17 evals |
+| Tests | 48 Jest, 13 pytest, 4 Angular, 17 evals |
 
 ## Configuration management
 - Changes go through a branch and pull request; CI must be green before merge; `main` is protected.

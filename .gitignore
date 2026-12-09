@@ -19,3 +19,4 @@ __pycache__/
 reports/
 ai-service/reports/
 legal-portal/public/config.json
+.vscode/

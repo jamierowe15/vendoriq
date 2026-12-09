@@ -42,4 +42,4 @@ flowchart LR
 | Resilience | Fallback for every AI feature; core VendorIQ never depends on the model; drill INC-0001 |
 | Observability | Request IDs and JSON logs in the AI service; `/api/ai/status` shows provider, prompt versions, usage and cost |
 | Cost | Per-prompt token and cost estimate; rate limit 20/min on `/api/ai`; demo visitors blocked unless `DEMO_AGENT=true` |
-| Quality | 44 Jest + 13 pytest + 3 Angular tests; 17 prompt evals with a 90% gate; CI on every push |
+| Quality | 48 Jest + 13 pytest + 4 Angular tests; 17 prompt evals with a 90% gate; CI on every push |

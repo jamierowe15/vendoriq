@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from './auth.service';
-import { CaseDetail, CaseSummary, legalQueue } from './legal';
+import { CaseDetail, CaseSummary, legalQueue, legalStepPending } from './legal';
 
 @Component({
   selector: 'app-legal-queue',
@@ -28,11 +28,15 @@ import { CaseDetail, CaseSummary, legalQueue } from './legal';
             <li>{{ s.Team }}: {{ s.Label }} - {{ s.Status }} <span class="muted">({{ s.Reason }})</span></li>
           }
         </ol>
-        <input [(ngModel)]="notes" placeholder="Review notes (optional)" maxlength="500" />
-        <div class="row">
-          <button (click)="decide('approve')" [disabled]="busy()">Approve legal review</button>
-          <button class="danger" (click)="decide('reject')" [disabled]="busy()">Reject</button>
-        </div>
+        @if (legalStepPending(c)) {
+          <input [(ngModel)]="notes" placeholder="Review notes (optional)" maxlength="500" />
+          <div class="row">
+            <button (click)="decide('approve')" [disabled]="busy()">Approve legal review</button>
+            <button class="danger" (click)="decide('reject')" [disabled]="busy()">Reject</button>
+          </div>
+        } @else {
+          <p class="muted">Legal review is complete for this case. Status: {{ c.Status }}.</p>
+        }
       </section>
     }
   `,
@@ -62,6 +66,8 @@ export class LegalQueueComponent implements OnInit {
     this.error.set('');
     this.http.get<CaseDetail>(this.auth.url(`/api/onboarding/${id}`)).subscribe({ next: c => this.selected.set(c), error: this.fail });
   }
+
+  legalStepPending = legalStepPending;
 
   decide(decision: 'approve' | 'reject'): void {
     const c = this.selected();

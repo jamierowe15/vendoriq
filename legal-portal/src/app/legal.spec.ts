@@ -1,4 +1,4 @@
-import { label, legalQueue, sortByRisk, CaseSummary, Clause } from './legal';
+import { label, legalQueue, legalStepPending, sortByRisk, CaseDetail, CaseSummary, Clause } from './legal';
 
 describe('legal helpers', () => {
   it('formats clause types for display', () => {
@@ -21,5 +21,14 @@ describe('legal helpers', () => {
       { CaseId: 3, VendorName: 'C', RiskTier: 'Low', Status: 'Approved', CurrentTeam: null, CurrentStep: null }
     ];
     expect(legalQueue(cases).map(c => c.CaseId)).toEqual([1]);
+  });
+
+  it('shows the Legal buttons only while the Legal step is next', () => {
+    const base = { CaseId: 1, VendorName: 'A', RiskTier: 'High', CurrentTeam: null, CurrentStep: null, AiSummary: '', AiQuestions: [] };
+    const step = (Team: string, Status: string) => ({ StepId: 1, Seq: 1, Team, Label: '', Reason: '', Status, CompletedBy: null });
+    const waitingOnLegal: CaseDetail = { ...base, Status: 'In Progress', steps: [step('Legal', 'Pending'), step('HR', 'Pending')] };
+    const waitingOnHr: CaseDetail = { ...base, Status: 'In Progress', steps: [step('Legal', 'Done'), step('HR', 'Pending')] };
+    expect(legalStepPending(waitingOnLegal)).toBe(true);
+    expect(legalStepPending(waitingOnHr)).toBe(false);
   });
 });

@@ -164,7 +164,8 @@ class MockLLM(BaseLLM):
         best.sort(key=lambda x: -x[0])
         if not best:
             return json.dumps({"answer": "I could not find this in the policy documents. Please contact the policy owner.", "citations": []})
-        top = best[:2]
+        # Keep the best sentence, plus a second only if it is nearly as relevant (avoids off-topic filler).
+        top = [best[0]] + [b for b in best[1:2] if b[0] >= max(2, 0.75 * best[0][0])]
         return json.dumps({"answer": " ".join(s for _, s, _ in top), "citations": sorted({src for _, _, src in top})})
 
     def _task_onboarding_brief(self, user: str) -> str:

@@ -53,6 +53,8 @@ jobs:
           import re, pathlib
           p = pathlib.Path('README.md')
           s = p.read_text(encoding='utf-8')
+          if 'docs/demo.gif' in s:
+              raise SystemExit(0)   # README already shows the GIF
           s = re.sub(r' · \*\*Demo video:\*\* _add link_', '', s)
           plain = '![VendorIQ demo](docs/demo.gif)'
           linked = '[' + plain + '](https://stvendoriqjr3311.z9.web.core.windows.net)'
@@ -76,3 +78,4 @@ jobs:
           git add docs/demo.gif README.md
           git commit -m "Add demo GIF recorded from the live site"
           git push --force origin demo-gif
+          echo "GIF saved on branch demo-gif. Open a pull request from it to update the README."

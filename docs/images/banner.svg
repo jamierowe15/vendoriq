@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="VendorIQ: AI-assisted third-party risk, contracts and onboarding">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14264a"/>
+      <stop offset="1" stop-color="#1f3864"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5fb3ff" stop-opacity="0.0"/>
+      <stop offset="1" stop-color="#5fb3ff" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="300" rx="18" fill="url(#bg)"/>
+  <g opacity="0.18" stroke="#9cc8ff" stroke-width="1.2" fill="none">
+    <path d="M820 40 L980 110 L1140 60 L1230 170 L1060 240 L900 200 Z"/>
+    <path d="M980 110 L1060 240 M900 200 L1140 60"/>
+  </g>
+  <g fill="#9cc8ff">
+    <circle cx="820" cy="40" r="5" opacity="0.6"/><circle cx="980" cy="110" r="7"/><circle cx="1140" cy="60" r="5" opacity="0.7"/>
+    <circle cx="1230" cy="170" r="6" opacity="0.6"/><circle cx="1060" cy="240" r="7"/><circle cx="900" cy="200" r="5" opacity="0.7"/>
+  </g>
+  <rect x="760" y="0" width="520" height="300" rx="18" fill="url(#glow)"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <g transform="translate(64,70)">
+      <rect width="56" height="56" rx="12" fill="#ffffff"/>
+      <path d="M14 18 L28 40 L42 18" stroke="#1f3864" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="42" cy="40" r="5" fill="#2f80ed"/>
+    </g>
+    <text x="136" y="116" font-size="60" font-weight="700" fill="#ffffff">VendorIQ</text>
+    <text x="66" y="170" font-size="25" fill="#d6e4ff">AI-assisted third-party risk, contracts and onboarding</text>
+    <text x="66" y="202" font-size="25" fill="#d6e4ff">for Procurement, Legal and HR teams.</text>
+    <g font-size="15" font-weight="600" fill="#14264a">
+      <rect x="66" y="232" width="92" height="30" rx="15" fill="#9cc8ff"/><text x="112" y="252" text-anchor="middle">React</text>
+      <rect x="168" y="232" width="98" height="30" rx="15" fill="#9cc8ff"/><text x="217" y="252" text-anchor="middle">Angular</text>
+      <rect x="276" y="232" width="98" height="30" rx="15" fill="#9cc8ff"/><text x="325" y="252" text-anchor="middle">FastAPI</text>
+      <rect x="384" y="232" width="98" height="30" rx="15" fill="#9cc8ff"/><text x="433" y="252" text-anchor="middle">Express</text>
+      <rect x="492" y="232" width="110" height="30" rx="15" fill="#9cc8ff"/><text x="547" y="252" text-anchor="middle">Azure SQL</text>
+      <rect x="612" y="232" width="98" height="30" rx="15" fill="#9cc8ff"/><text x="661" y="252" text-anchor="middle">Entra ID</text>
+    </g>
+  </g>
+</svg>

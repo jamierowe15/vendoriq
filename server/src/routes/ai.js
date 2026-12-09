@@ -9,9 +9,14 @@ import { callAi } from '../aiClient.js';
 
 const router = Router();
 
-// Same rule as the agent: model calls cost money, so demo visitors are blocked unless allowed.
+// Demo visitors may use the AI Suite only when it costs nothing: DEMO_AI=true AND no paid model key is
+// configured (the AI service then runs its offline model). DEMO_AGENT=true allows it regardless.
+export const demoAiAllowed = () =>
+  process.env.DEMO_AGENT === 'true' ||
+  (process.env.DEMO_AI === 'true' && !process.env.OPENAI_API_KEY && !process.env.AZURE_OPENAI_ENDPOINT);
+
 const noDemo = (req, res, next) =>
-  req.user.demo && process.env.DEMO_AGENT !== 'true'
+  req.user.demo && !demoAiAllowed()
     ? res.status(403).json({ error: 'AI features are off in demo mode.' })
     : next();
 

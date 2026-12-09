@@ -18,3 +18,7 @@ export const sortByRisk = (clauses: Clause[]): Clause[] => {
 
 export const legalQueue = (cases: CaseSummary[]) =>
   cases.filter(c => c.Status === 'In Progress' && c.CurrentTeam === 'Legal');
+
+// True only while the case is open and its next pending step belongs to Legal.
+export const legalStepPending = (c: CaseDetail): boolean =>
+  c.Status === 'In Progress' && c.steps.find(s => s.Status === 'Pending')?.Team === 'Legal';
