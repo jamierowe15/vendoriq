@@ -10,6 +10,10 @@ permissions:
   id-token: write   # needed for passwordless (OIDC) login to Azure
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   test:
     name: Test API and build frontend
