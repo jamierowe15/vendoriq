@@ -16,7 +16,7 @@ jobs:
       SITE_URL: https://stvendoriqjr3311.z9.web.core.windows.net
       API_URL: https://vendoriq-api-jr3311.azurewebsites.net
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7
         with:
