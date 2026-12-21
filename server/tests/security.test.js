@@ -35,6 +35,7 @@ const as = who => ({ Authorization: `Bearer ${who}` });
 describe('authentication', () => {
   test('health is public', async () => {
     await request(app).get('/api/health').expect(200, { status: 'ok' });
+    await request(app).get('/api/warmup').expect(202, { status: 'waking' });
   });
   test('no token → 401', async () => {
     await request(app).get('/api/vendors').expect(401);

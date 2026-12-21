@@ -43,7 +43,7 @@ router.post('/', canEdit, validate(caseSchema), async (req, res, next) => {
     const tier = riskTier(req.body);
     const steps = requiredSteps(req.body);
     // The brief is helpful, not essential: if the AI service is down the case is still created.
-    const brief = await callAi('/v1/onboarding/brief', { ...req.body, riskTier: tier, steps }, req.user)
+    const brief = await callAi('/v1/onboarding/brief', { ...req.body, riskTier: tier, steps }, req.user, { timeoutMs: 20000 })
       .catch(() => ({ summary: 'AI brief unavailable. Follow the required steps.', questionsForVendor: [], degraded: true }));
     const id = await repo.createCase(req.body, tier, steps, brief, req.user.email);
     await audit(req, 'ONBOARDING_CREATE', 'OnboardingCase', id);
