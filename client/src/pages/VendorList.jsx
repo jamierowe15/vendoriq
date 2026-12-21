@@ -7,6 +7,13 @@ export default function VendorList() {
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    if (!loading) return undefined;
+    const timer = setTimeout(() => setSlow(true), 4000);
+    return () => { clearTimeout(timer); setSlow(false); };
+  }, [loading]);
 
   useEffect(() => {
     // Wait 300 ms after typing stops, so we don't call the API on every key press
@@ -26,7 +33,7 @@ export default function VendorList() {
       <h2>Vendors</h2>
       <input className="search" placeholder="Search vendors" value={search} onChange={e => setSearch(e.target.value)} />
       {error && <p className="error">{error}</p>}
-      {loading ? <p>Loading…</p> : (
+      {loading ? <p>{slow ? 'Waking the app up. After a quiet spell this can take a minute or two…' : 'Loading…'}</p> : (
         <table>
           <thead><tr><th>Name</th><th>Category</th><th>Country</th><th>Status</th><th>Risk</th></tr></thead>
           <tbody>

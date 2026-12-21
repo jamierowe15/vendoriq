@@ -2,7 +2,8 @@
 // role are checked here first; the AI service only trusts requests carrying the shared internal key.
 const DEV_KEY = 'local-dev-only-key';
 
-export async function callAi(path, body, user, { timeoutMs = 20000 } = {}) {
+// The AI service sleeps when idle and can take most of a minute to start, so the default wait is long.
+export async function callAi(path, body, user, { timeoutMs = 60000 } = {}) {
   const base = process.env.AI_SERVICE_URL || 'http://127.0.0.1:8001';
   let res;
   try {

@@ -35,7 +35,7 @@ flags risky clauses. Every AI call runs with the signed-in user's own permission
 3. Click **Policy copilot** and ask *"When must a contract worker complete a background check?"*. You'll get an answer with its source.
 4. Click **Legal review**, then **Review contract**, to see each clause rated against the contract playbook.
 
-> Demo visitors get a read-only **Viewer** role. The app sleeps when idle, so the first click can take ~30 seconds.
+> Demo visitors get a read-only **Viewer** role. The app sleeps when idle, so the first page can take a minute or two to load.
 
 ## ✨ What it does
 

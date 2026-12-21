@@ -11,6 +11,9 @@ export const isDemo = () => {
 export const startDemo = () => { sessionStorage.setItem('vendoriq-demo', '1'); window.location.assign('/'); };
 export const endDemo = () => { sessionStorage.removeItem('vendoriq-demo'); window.location.assign('/'); };
 
+// Wakes the API, database and AI service early. If it fails, the real calls still report the problem.
+export const wakeUp = () => { fetch(`${BASE}/api/warmup`).catch(() => {}); };
+
 async function getToken() {
   const account = msalInstance.getActiveAccount();
   if (!account) return null;

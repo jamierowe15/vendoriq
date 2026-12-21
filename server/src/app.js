@@ -10,6 +10,7 @@ import rfxRouter from './routes/rfx.js';
 import agentRouter from './routes/agent.js';
 import aiRouter from './routes/ai.js';
 import onboardingRouter from './routes/onboarding.js';
+import { warmUp } from './warmup.js';
 
 const app = express();
 app.set('trust proxy', 1); // Azure App Service sits behind a proxy; keeps rate limiting per real client
@@ -20,6 +21,7 @@ app.use('/api', rateLimit({ windowMs: 60_000, max: 100, standardHeaders: 'draft-
 
 // Public
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.get('/api/warmup', (req, res) => { warmUp(); res.status(202).json({ status: 'waking' }); });
 
 // Everything below needs a valid token
 app.use('/api', requireAuth);
