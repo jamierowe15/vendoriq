@@ -26,10 +26,24 @@ async function getToken() {
   }
 }
 
+// Reads are safe to repeat, so try again if the API is still starting or the database is still waking.
+async function fetchWithRetry(url, options) {
+  const tries = (options.method || 'GET') === 'GET' ? 3 : 1;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, options);
+      if (![502, 503, 504].includes(res.status) || attempt >= tries) return res;
+    } catch (err) {
+      if (attempt >= tries) throw err;
+    }
+    await new Promise(resolve => setTimeout(resolve, 5000));
+  }
+}
+
 export async function api(path, options = {}) {
   const demo = isDemo();
   const token = demo ? null : await getToken();
-  const res = await fetch(`${BASE}${path}`, {
+  const res = await fetchWithRetry(`${BASE}${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
