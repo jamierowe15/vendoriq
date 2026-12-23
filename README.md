@@ -12,9 +12,9 @@
 
 <p align="center">
   <a href="https://github.com/jamierowe15/vendoriq/actions/workflows/ci-cd.yml"><img src="https://github.com/jamierowe15/vendoriq/actions/workflows/ci-cd.yml/badge.svg" alt="CI/CD"></a>
-  <img src="https://img.shields.io/badge/tests-65%20passing-brightgreen" alt="65 tests passing">
-  <img src="https://img.shields.io/badge/prompt%20evals-17%2F17-brightgreen" alt="17 of 17 prompt evals">
-  <img src="https://img.shields.io/badge/npm%20audit-0%20high-brightgreen" alt="npm audit clean">
+  <a href="https://github.com/jamierowe15/vendoriq/actions/workflows/ci-cd.yml"><img src="https://img.shields.io/badge/tests-65%20passing-brightgreen" alt="65 tests passing"></a>
+  <a href="ai-service/evals"><img src="https://img.shields.io/badge/prompt%20evals-17%2F17-brightgreen" alt="17 of 17 prompt evals"></a>
+  <a href=".github/workflows/ci-cd.yml"><img src="https://img.shields.io/badge/npm%20audit-0%20high-brightgreen" alt="npm audit clean"></a>
   <a href="https://stvendoriqjr3311.z9.web.core.windows.net"><img src="https://img.shields.io/badge/live-Azure-0078D4?logo=microsoftazure&logoColor=white" alt="Live on Azure"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
