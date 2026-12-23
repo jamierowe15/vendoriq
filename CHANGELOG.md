@@ -7,6 +7,8 @@ All notable changes to VendorIQ. Versions follow [Semantic Versioning](https://s
 ### Fixed
 - The first AI request no longer fails while the AI service is waking up.
 - The website wakes the API, database and AI service as soon as it opens, and says so when loading is slow.
+- Pages no longer show "Internal server error" when the database has gone back to sleep since the API last used it.
+  Requests now wait for it to wake, and the website retries reads.
 
 ## [2.0.0] - 2026-12-09
 

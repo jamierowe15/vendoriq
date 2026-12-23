@@ -46,7 +46,7 @@ export default function VendorList() {
                 <td className={`risk-${(v.RiskLevel || '').toLowerCase()}`}>{v.RiskLevel ?? '—'} {v.RiskScore ?? ''}</td>
               </tr>
             ))}
-            {!vendors.length && <tr><td colSpan="5">No vendors match.</td></tr>}
+            {!vendors.length && !error && <tr><td colSpan="5">No vendors match.</td></tr>}
           </tbody>
         </table>
       )}
