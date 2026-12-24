@@ -8,21 +8,21 @@
     "test": "ng test --watch=false"
   },
   "dependencies": {
-    "@angular/common": "^22.3.0",
-    "@angular/compiler": "^22.3.0",
-    "@angular/core": "^22.3.0",
-    "@angular/forms": "^22.3.0",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
     "@angular/platform-browser": "^22.3.0",
-    "@azure/msal-browser": "^4.30.0",
+    "@azure/msal-browser": "^5.32.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.6.0"
   },
   "devDependencies": {
-    "@angular/build": "^22.3.0",
-    "@angular/cli": "^22.3.0",
-    "@angular/compiler-cli": "^22.3.0",
-    "jsdom": "^27.0.0",
-    "typescript": "~6.0.0",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "jsdom": "^31.3.0",
+    "typescript": "~7.1.2",
     "vitest": "^5.1.0"
   }
 }
