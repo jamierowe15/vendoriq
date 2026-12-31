@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // AI Suite endpoints for Legal, HR and Procurement staff. Each one checks the role here,
 // then forwards to the Python AI service, and records the call in the audit log.
 import { Router } from 'express';

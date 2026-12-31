@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- AZURE SQL. AI Suite: same as 06-onboarding.sql. Run in SSMS while connected to your Azure
 -- server with the VendorIQ database selected (no USE statement on Azure SQL).
 

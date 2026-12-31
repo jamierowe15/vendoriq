@@ -1,4 +1,5 @@
 @echo off
+rem SPDX-License-Identifier: MIT
 rem Starts the four local processes in their own windows, then opens both apps.
 cd /d "%~dp0\..\.."
 start "VendorIQ AI service :8001" cmd /k "cd /d ai-service && .venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001"

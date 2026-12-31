@@ -27,3 +27,5 @@ Generate a new random value, update Key Vault / both App Service settings, resta
 ## Wrong AI answer reported
 Get the request ID and the input, reproduce it, add it to `ai-service/evals/cases.json`, fix the prompt (bump its
 version and changelog) or the rule, and merge only when the evals pass.
+
+<!-- SPDX-License-Identifier: MIT -->

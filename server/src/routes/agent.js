@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // The AI agent. It starts an MCP client, connects to our own MCP server (passing along the
 // user's token), lets the LLM choose tools, and loops until it has a final answer.
 // Security: every tool call goes back through the REST API, so the user's role applies.

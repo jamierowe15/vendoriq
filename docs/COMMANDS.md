@@ -611,3 +611,5 @@ https://vendoriq-api-<unique>.azurewebsites.net/api/health
 ```bash
 az group delete --name rg-vendoriq
 ```
+
+<!-- SPDX-License-Identifier: MIT -->

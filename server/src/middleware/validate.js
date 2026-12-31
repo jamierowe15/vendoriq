@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { z } from 'zod';
 
 // Checks the request body against a zod schema. Only validated fields continue.

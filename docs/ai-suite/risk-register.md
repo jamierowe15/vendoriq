@@ -18,3 +18,5 @@ Any change to approval rules, roles or separation of duties is reviewed by the p
 - Evals catch business-logic defects, not just prompt wording (BF-02).
 - Dependency advisories can break a green pipeline overnight; audit on every push and keep Dependabot on (BF-01).
 - Design the fallback before the feature; the drill then just proves it.
+
+<!-- SPDX-License-Identifier: MIT -->

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Policy copilot (AI Suite): answers from Procurement, HR and Legal policy documents only, with sources.
 import { useState } from 'react';
 import { api } from '../api.js';

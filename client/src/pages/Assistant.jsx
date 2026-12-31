@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Chat panel for the AI agent. Shows each answer and the tool calls the agent made.
 import { useState } from 'react';
 import { api } from '../api.js';

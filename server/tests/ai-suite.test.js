@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // AI Suite tests: role checks for Legal and HR, the onboarding workflow rules, and behaviour when
 // the Python AI service is down. The database and the AI service are replaced with fakes.
 import request from 'supertest';

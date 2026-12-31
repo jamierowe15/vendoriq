@@ -31,5 +31,11 @@
     "jest": "^30.5.2",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.2"
+  },
+  "license": "MIT",
+  "overrides": {
+    "glob": "^15.0.14",
+    "minimatch": "^11.0.8"
   }
 }
+

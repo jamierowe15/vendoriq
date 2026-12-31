@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Types and small pure helpers for the Legal portal (unit tested in legal.spec.ts).
 export type Risk = 'low' | 'medium' | 'high';
 export interface Clause { type: string; text: string; risk: Risk; }

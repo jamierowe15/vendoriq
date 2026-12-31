@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Opens pull requests when dependencies have updates or security fixes.
 version: 2
 updates:

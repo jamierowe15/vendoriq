@@ -12,3 +12,5 @@ Final approval stays Admin-only and must be a different person from the case cre
 ## Consequences
 - Tested: a Legal reviewer gets 403 on `/api/vendors` and on the HR step.
 - Two more app roles to create and assign in Entra ID (see SETUP.md).
+
+<!-- SPDX-License-Identifier: MIT -->

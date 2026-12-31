@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Vendor onboarding workflow (AI Suite). Business rules decide which teams sign off; the AI adds a
 // brief and due-diligence questions. Buttons only appear for the current step's team, and the API
 // enforces the same rules (order, role, separation of duties).

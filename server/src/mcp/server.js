@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // VendorIQ MCP server: exposes procurement tools to any AI client over stdio.
 // Every tool calls the REST API with the signed-in user's token, so the AI can
 // never do more than the user can.

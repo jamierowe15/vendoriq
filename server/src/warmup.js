@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Wakes the database and the AI service, which both sleep when idle. The website calls this as soon as
 // it opens, so they are usually ready by the time a visitor clicks something.
 import { getPool } from './db.js';

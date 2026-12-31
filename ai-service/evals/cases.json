@@ -17,3 +17,4 @@
   {"id": "brief-staffing", "path": "/v1/onboarding/brief", "body": {"vendorName": "Fabrikam Staffing", "category": "Staffing", "annualValueCAD": 50000, "isStaffing": true, "handlesPersonalData": false, "outsideCanada": false, "riskTier": "Medium", "steps": [{"key": "hr_contingent_worker_setup", "team": "HR"}]}, "expect": {"contains": ["background checks", "HR"]}},
   {"id": "brief-cross-border", "path": "/v1/onboarding/brief", "body": {"vendorName": "Tailspin Analytics", "category": "Data Analytics", "annualValueCAD": 300000, "isStaffing": false, "handlesPersonalData": true, "outsideCanada": true, "riskTier": "High", "steps": [{"key": "legal_review", "team": "Legal"}]}, "expect": {"contains": ["cross-border", "High"]}}
 ]
+

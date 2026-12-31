@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Sourcing events (RFx): list events, compare ranked bids, and (Admin only) award.
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import 'dotenv/config';
 import app from './app.js';
 

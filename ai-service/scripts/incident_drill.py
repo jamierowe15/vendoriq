@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Incident drill: simulate a model-provider outage against the AI service, measure impact on
 each AI feature, confirm recovery, and write a postmortem to docs/ai-suite/incidents/."""
 from __future__ import annotations

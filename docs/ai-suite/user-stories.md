@@ -20,3 +20,5 @@ evals at or above 90%; docs and as-built updated; demoed to the product owner.
 | BF-01 | Break/fix: CI audit fails on a new critical advisory in `cross-spawn` (via the MCP SDK). | `npm audit --omit=dev --audit-level=high` passes; all tests still pass. | 1 | Done |
 | BF-02 | Break/fix: compliant 12-month liability caps flagged as high risk (found by evals). | Caps of 12+ months rated low; test and eval added. | 1 | Done |
 | BF-03 | Break/fix: Legal portal kept showing Approve/Reject after the Legal step was done. | Buttons only show while the next pending step belongs to Legal; unit test added. | 1 | Done |
+
+<!-- SPDX-License-Identifier: MIT -->

@@ -20,3 +20,5 @@ Please **do not open a public issue**. Use GitHub's private reporting instead:
 ## Supported versions
 
 Only the latest release on `main` receives fixes.
+
+<!-- SPDX-License-Identifier: MIT -->

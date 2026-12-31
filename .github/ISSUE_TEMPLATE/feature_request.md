@@ -8,3 +8,5 @@ labels: enhancement
 
 **Acceptance criteria**
 - [ ]
+
+<!-- SPDX-License-Identifier: MIT -->

@@ -13,3 +13,5 @@ Express keeps all sign-in checks, role checks, business rules and database acces
 - One security boundary, as before; the AI service cannot be used to bypass roles.
 - Two runtimes to operate (Node and Python). Mitigated by one setup script and CI jobs for both.
 - Risk: the internal key could leak. Mitigation: Key Vault in Azure, App Service access restrictions, rotation steps in the runbook.
+
+<!-- SPDX-License-Identifier: MIT -->

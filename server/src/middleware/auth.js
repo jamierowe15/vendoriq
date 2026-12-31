@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Authentication (who are you?) and authorization (what may you do?).
 // Every /api route except /api/health passes through requireAuth.
 import { createRemoteJWKSet, jwtVerify } from 'jose';

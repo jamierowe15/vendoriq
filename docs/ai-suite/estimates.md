@@ -20,3 +20,5 @@ At about 10 points per one-week sprint for one associate engineer: about 4 sprin
 | Azure OpenAI | Tokens: `/api/ai/status` → `usage.estimated_cost_usd` per measured call x monthly volume |
 | Azure SQL | Two small tables; no tier change expected |
 | Static website | Angular portal adds a few hundred KB |
+
+<!-- SPDX-License-Identifier: MIT -->

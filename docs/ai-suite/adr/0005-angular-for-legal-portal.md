@@ -12,3 +12,5 @@ Entra ID registrations through MSAL, and calling the same Express API.
 ## Consequences
 - Same origin as the React app in Azure: no extra CORS rules; demo mode is shared.
 - One more build in CI and one more redirect URI per environment.
+
+<!-- SPDX-License-Identifier: MIT -->

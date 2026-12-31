@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Versioned prompt library: prompts live in JSON, are reviewed like code, carry a changelog and are tested by evals."""
 from __future__ import annotations
 

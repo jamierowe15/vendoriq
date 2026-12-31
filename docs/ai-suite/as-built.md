@@ -18,3 +18,5 @@
 - Prompt edits bump the prompt's version and add a changelog line.
 - Schema changes are new numbered SQL scripts; scripts already run are never edited.
 - This record is updated with every release tag.
+
+<!-- SPDX-License-Identifier: MIT -->

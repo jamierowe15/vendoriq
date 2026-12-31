@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { Router } from 'express';
 import { getPool, sql } from '../db.js';
 import { canRead } from '../middleware/auth.js';

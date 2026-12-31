@@ -12,3 +12,5 @@ fails the build below 90%. Before a release, the evals are re-run against the re
 ## Consequences
 - The evals already caught a defect: every liability cap was flagged high risk, even compliant 12-month caps (fixed, BF-02).
 - Mock results prove the plumbing and rules, not the real model's quality; the pre-release run covers that.
+
+<!-- SPDX-License-Identifier: MIT -->

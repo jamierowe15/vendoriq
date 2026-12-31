@@ -12,3 +12,5 @@ and the onboarding route. The model only writes a summary and due-diligence ques
 ## Consequences
 - Controls are unit tested and identical with or without the model.
 - A manipulated or wrong model answer cannot skip a step.
+
+<!-- SPDX-License-Identifier: MIT -->

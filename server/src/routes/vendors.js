@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Vendor endpoints. Every value goes through .input(), so every query is parameterized.
 // Order on each route: role check → id/body validation → database.
 import { Router } from 'express';

@@ -24,3 +24,5 @@ Run: 2026-12-09 15:05  |  PASS 20  FAIL 0  SKIP 0
 | C18 | SQL schema for the workflow (local + Azure SQL) | PASS | OnboardingCases, OnboardingSteps |
 | C19 | CI/CD: Python + Angular jobs, gates, Azure deploys | PASS | pytest, bandit, run_evals, incident_drill, legal-portal, npm audit, deploy-ai, destination-path legal |
 | C20 | User stories (DoR/DoD, break/fix), ADRs, runbook, risk, estimates, as-built, KT | PASS | 11 stories + 3 break/fix, 5 ADRs, 9 docs |
+
+<!-- SPDX-License-Identifier: MIT -->

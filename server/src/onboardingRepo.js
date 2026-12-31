@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Data access for the onboarding workflow. Every value is parameterized.
 import { getPool, sql } from './db.js';
 

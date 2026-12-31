@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Microsoft Entra ID sign-in settings (MSAL). Values come from .env.local / .env.production.
 import { PublicClientApplication, EventType } from '@azure/msal-browser';
 

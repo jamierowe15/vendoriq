@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Every write is recorded: who, what, which record, when.
 import { getPool, sql } from './db.js';
 

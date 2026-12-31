@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { Component, inject, signal } from '@angular/core';
 import { AuthService } from './auth.service';
 import { ClauseReviewComponent } from './clause-review.component';

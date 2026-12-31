@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Microsoft Entra ID sign-in for the Legal portal, using the same app registrations as the React app.
 // The token's roles are checked by the Express API; this service only obtains and attaches the token.
 import { HttpInterceptorFn } from '@angular/common/http';

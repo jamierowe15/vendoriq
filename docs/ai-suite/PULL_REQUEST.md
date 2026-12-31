@@ -16,3 +16,5 @@ Full results: `docs/ai-suite/CHECKLIST.md`.
 
 ### Deploy notes
 Run `database/07-onboarding-azure.sql` on Azure SQL; add the two app roles and the `/legal/` redirect URI; optional AI service App Service steps in `docs/ai-suite/SETUP.md` (`AI_DEPLOY_ENABLED`).
+
+<!-- SPDX-License-Identifier: MIT -->

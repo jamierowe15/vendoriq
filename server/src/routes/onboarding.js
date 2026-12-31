@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Vendor onboarding workflow (AI Suite). Procurement opens a case; business rules decide which teams
 // must sign off (Procurement, Risk, Legal, HR, final Approver); the AI adds a brief and vendor questions.
 // Steps are completed in order, each by the right role, with separation of duties on final approval.

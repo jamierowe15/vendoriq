@@ -72,3 +72,5 @@ Then in GitHub → Settings → Secrets and variables → Actions → Variables:
 
 Grant the existing deploy identity access to the new app (same command you used in PART 10.1, with the new app's scope).
 Every push to `main` then deploys the AI service, and the Legal portal is uploaded to `/legal/` on the static website.
+
+<!-- SPDX-License-Identifier: MIT -->

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- LOCAL ONLY. Run once in SSMS against localhost\SQLEXPRESS.
 -- Creates the SQL login the API uses. Change the password, and use the same one in server/.env.
 USE master;

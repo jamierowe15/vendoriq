@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Small retrieval layer (TF-IDF + cosine) over policy documents, no external services required."""
 from __future__ import annotations
 

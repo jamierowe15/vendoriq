@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # AI Suite configuration: shared internal key, AI service URL, Legal portal sign-in settings.
 # Safe to run again: it never overwrites a key that is already set.
 param([string]$Repo = (Resolve-Path "$PSScriptRoot\..\..").Path)

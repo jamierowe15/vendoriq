@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- LOCAL. Creates the VendorIQ database, tables and the least-privilege app user.
 CREATE DATABASE VendorIQ;
 GO

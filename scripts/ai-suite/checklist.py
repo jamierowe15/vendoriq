@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """VendorIQ AI Suite checklist: runs every test, scan, eval, drill and build, then proves each
 capability with PASS / FAIL / SKIP and evidence.
 

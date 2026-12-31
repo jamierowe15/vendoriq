@@ -14,3 +14,5 @@
 - [ ] Role checks and input validation in place for any new endpoint
 - [ ] Prompt changes bump the prompt version and changelog
 - [ ] Docs updated (README, runbook, ADR) if behaviour changed
+
+<!-- SPDX-License-Identifier: MIT -->

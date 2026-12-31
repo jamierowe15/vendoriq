@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- LOCAL. Fictional sample data. Dates are relative to today, so "expiring soon" always has results.
 USE VendorIQ;
 GO

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- LOCAL. AI Suite: vendor onboarding workflow tables + sample cases.
 -- Run after 01-05 (SSMS, connected to localhost\SQLEXPRESS). The app user already has
 -- db_datareader/db_datawriter, so no new permissions are needed.

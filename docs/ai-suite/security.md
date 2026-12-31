@@ -10,3 +10,5 @@
 | Security misconfiguration | Model endpoint must be https; App Service access restrictions documented |
 | Vulnerable components | npm audit (server, client, portal) and Bandit in CI; Dependabot |
 | Excessive input / cost | Size limits (zod + pydantic), rate limits, demo mode blocked |
+
+<!-- SPDX-License-Identifier: MIT -->

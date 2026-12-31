@@ -4,3 +4,4 @@
     "exclude": ["/assets/*", "/*.{svg,png,ico,json,txt}"]
   }
 }
+

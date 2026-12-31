@@ -36,3 +36,5 @@ Core VendorIQ (vendors, contracts, RFx, onboarding workflow steps) does not depe
 - Incident opened; Procurement, HR and Legal leads told AI features are degraded and fallbacks are active.
 - Update sent once fallback behaviour was confirmed for all three features.
 - Resolution notice sent after recovery checks passed.
+
+<!-- SPDX-License-Identifier: MIT -->

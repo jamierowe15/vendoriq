@@ -10,3 +10,5 @@
 - [ ] Audit log entry for the action
 - [ ] Cost per call estimated; rate limits in place
 - [ ] ADR written for any significant decision; as-built updated
+
+<!-- SPDX-License-Identifier: MIT -->

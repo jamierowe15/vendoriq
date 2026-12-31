@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';

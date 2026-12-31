@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Calls the internal Python AI service. Express stays the security boundary: the user's token and
 // role are checked here first; the AI service only trusts requests carrying the shared internal key.
 const DEV_KEY = 'local-dev-only-key';

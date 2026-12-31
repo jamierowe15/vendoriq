@@ -43,3 +43,5 @@ flowchart LR
 | Observability | Request IDs and JSON logs in the AI service; `/api/ai/status` shows provider, prompt versions, usage and cost |
 | Cost | Per-prompt token and cost estimate; rate limit 20/min on `/api/ai`; demo visitors blocked unless `DEMO_AGENT=true` |
 | Quality | 48 Jest + 13 pytest + 4 Angular tests; 17 prompt evals with a 90% gate; CI on every push |
+
+<!-- SPDX-License-Identifier: MIT -->

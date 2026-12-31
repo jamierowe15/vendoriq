@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Contract clause rules. Used as the offline model's logic AND as the fallback when the
 real model is unavailable, so Legal review never goes dark."""
 from __future__ import annotations

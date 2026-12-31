@@ -1,4 +1,5 @@
 @echo off
+rem SPDX-License-Identifier: MIT
 setlocal EnableExtensions
 cd /d "%~dp0\..\.."
 title VendorIQ AI Suite - setup and checks

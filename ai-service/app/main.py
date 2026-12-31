@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """VendorIQ AI service (Python/FastAPI).
 
 Internal microservice: only the Express API calls it. Express is still the security boundary

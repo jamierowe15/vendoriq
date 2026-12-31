@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Vendor onboarding business rules. These are controls, so they live in code (tested and audited),
 // not in a prompt. The AI only writes a summary and questions on top of these decisions.
 import { ROLES } from './middleware/auth.js';

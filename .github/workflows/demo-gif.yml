@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 name: Record demo GIF
 
 # Run it by hand: GitHub > Actions > Record demo GIF > Run workflow

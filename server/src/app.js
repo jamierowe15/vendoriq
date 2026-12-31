@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // The Express app, kept separate from index.js so tests can import it without starting a server.
 import express from 'express';
 import cors from 'cors';

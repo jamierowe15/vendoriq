@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- AZURE SQL. Run in SSMS while connected to your Azure server with the VendorIQ database
 -- selected (Azure SQL works per database, so there is no CREATE DATABASE or USE here).
 

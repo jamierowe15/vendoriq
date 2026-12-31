@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Model provider layer for the AI service.
 
 Providers (picked from the same settings the Express API uses in server/.env):

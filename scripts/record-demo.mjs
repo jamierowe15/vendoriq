@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Opens the live VendorIQ site in a hidden browser, clicks through the demo,
 // and records it as a video. The workflow then turns the video into docs/demo.gif.
 import { chromium } from 'playwright';

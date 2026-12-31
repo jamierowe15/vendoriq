@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Security tests. A fake token checker replaces Entra ID, so these run in CI with no
 // Microsoft login and no database: every case is rejected before SQL is touched.
 import request from 'supertest';

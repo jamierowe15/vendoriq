@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 import { label, legalQueue, legalStepPending, sortByRisk, CaseDetail, CaseSummary, Clause } from './legal';
 
 describe('legal helpers', () => {

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Input/output guardrails for AI features: PII redaction and prompt-injection screening."""
 from __future__ import annotations
 

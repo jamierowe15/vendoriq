@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Optional Slack alert. The app works without it, and a slow Slack never slows the API.
 export async function notify(text) {
   const url = process.env.SLACK_WEBHOOK_URL;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // RFx (sourcing events) and bids. Scoring is a transparent formula computed in code,
 // so the AI agent explains the numbers instead of inventing them.
 import { Router } from 'express';

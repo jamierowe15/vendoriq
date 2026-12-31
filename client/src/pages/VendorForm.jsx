@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // One form for both "Add vendor" (/vendors/new) and "Edit vendor" (/vendors/:id/edit).
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

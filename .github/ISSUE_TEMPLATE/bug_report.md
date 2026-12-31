@@ -15,3 +15,5 @@ labels: bug
 **Where:** live demo / local · **Role:** Viewer / Analyst / Admin / Legal / HR
 
 **Request ID** (from the `X-Request-ID` response header, if you have it):
+
+<!-- SPDX-License-Identifier: MIT -->

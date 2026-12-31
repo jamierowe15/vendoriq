@@ -13,3 +13,5 @@
 - **Eval:** a fixed test case that scores AI output; the build fails below 90%.
 - **Guardrail:** a check before or after the model call (injection screen, personal-data redaction).
 - **Separation of duties:** the person who opens a case cannot give its final approval.
+
+<!-- SPDX-License-Identifier: MIT -->

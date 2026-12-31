@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MIT
 -- Practice: run each query in SSMS and make sure you can explain the output.
 USE VendorIQ;
 GO

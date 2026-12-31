@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Prompt evaluation harness.
 
 Runs a fixed set of cases against the API and scores them. A prompt change that drops the
