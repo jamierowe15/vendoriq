@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-fastapi>=0.115
+fastapi>=0.170.1
 uvicorn>=0.55.0
 pydantic>=2.14.4
 httpx>=0.29.0
